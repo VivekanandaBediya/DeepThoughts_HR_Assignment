@@ -10,9 +10,9 @@ function Overtime() {
 
     useEffect(() => {
       axios.get("http://localhost:5000/api/employees").then(res => {
-          console.log("API DATA : ", res.data);
-          setEmployees(res.data);
-        }).catch(err => console.log(err));
+      console.log(res.data); // check karo
+      setEmployees(res.data);
+    }).catch(err => console.log(err));
     }, []);
 
   const handleSubmit = async () => {
@@ -49,7 +49,7 @@ function Overtime() {
     }
 
     try {
-      await axios.post("/api/overtime", form);
+      await axios.post("http://localhost:5000/api/overtime", form);
       alert("Overtime submitted successfully");
     } catch (err) {
       alert(err.response?.data?.msg || "Error");
@@ -60,12 +60,12 @@ function Overtime() {
     <div className="overtime-container">
       <h2 className="heading">Overtime Entry</h2>
       <div className="overtime-form">
-      
+
       <select onChange={(e) => setForm({ ...form, workerId: e.target.value })}>
         <option value="">Select Worker</option>
         {employees.map(emp => (
         <option key={emp.id} value={emp.id}>
-        {emp.employee_name || emp.name || emp.fullname}
+        {emp.nama_pegawai || emp.name || emp.fullname}
         </option>
         ))}
       </select>

@@ -10,7 +10,10 @@ import FileUpload from 'express-fileupload';
 import UserRoute from './routes/UserRoute.js';
 import AuthRoute from './routes/AuthRoute.js';
 
-import overtime from "./routes/overtime.js";  //my code
+
+import overtimeRoutes from "./routes/overtime.js";
+import { Op } from "sequelize";
+import employeeRoutes from "./routes/employee.js";
 
 const app = express();
 
@@ -24,6 +27,8 @@ const store = new sessionStore({
 })(); */
 
 dotenv.config();
+
+const PORT = process.env.APP_PORT || 5000;
 
 // Middleware
 app.use(session({
@@ -51,10 +56,11 @@ app.use(UserRoute);
 app.use(AuthRoute);
 
 // my code 
-app.use("/api/overtime", overtimeRoute);
+app.use("/api/overtime", overtimeRoutes);
+app.use("/api", employeeRoutes);
 
 // store.sync();
 
-app.listen(process.env.APP_PORT, () => {
-    console.log('Server up and running...');
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });

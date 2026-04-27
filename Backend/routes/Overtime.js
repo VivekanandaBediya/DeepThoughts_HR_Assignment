@@ -1,46 +1,52 @@
 import express from "express";
 const router = express.Router();
 
-import models from "../models/index.js";
+import Overtime from "../models/Overtime.js";
+import Employee from "../models/Employee.js"; // check name
 import { Op } from "sequelize";
 
-const { Overtime, Employee } = models;
-
+// 🔥 POST API
 router.post("/", async (req, res) => {
   try {
     const { workerId, date, hours, reason } = req.body;
 
+    // ✅ Required
     if (!workerId || !date || !hours || !reason) {
       return res.status(400).json({ msg: "All fields are required" });
     }
 
+    // ✅ Hours validation
     if (hours < 1 || hours > 6) {
-      return res.status(400).json({ msg: "Overtime must be between 1 and 6 hours" });
+      return res.status(400).json({ msg: "Hours must be between 1 and 6" });
     }
 
+    // ✅ Date validation
     const today = new Date();
     const inputDate = new Date(date);
 
     if (inputDate > today) {
-      return res.status(400).json({ msg: "Date cannot be in future" });
+      return res.status(400).json({ msg: "Future date not allowed" });
     }
 
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(today.getDate() - 7);
 
     if (inputDate < sevenDaysAgo) {
-      return res.status(400).json({ msg: "Date cannot be older than 7 days" });
+      return res.status(400).json({ msg: "Date older than 7 days not allowed" });
     }
 
+    // ✅ Reason
     if (reason.length < 10) {
       return res.status(400).json({ msg: "Reason must be at least 10 characters" });
     }
 
+    // ✅ Worker exists check
     const worker = await Employee.findByPk(workerId);
     if (!worker) {
-      return res.status(404).json({ msg: "Worker not found" });
+      return res.status(400).json({ msg: "Worker not found" });
     }
 
+    // ✅ Duplicate check
     const existing = await Overtime.findOne({
       where: { workerId, date },
     });
@@ -49,26 +55,28 @@ router.post("/", async (req, res) => {
       return res.status(400).json({ msg: "Overtime already exists for this date" });
     }
 
-    const startOfMonth = new Date(inputDate.getFullYear(), inputDate.getMonth(), 1);
-    const endOfMonth = new Date(inputDate.getFullYear(), inputDate.getMonth() + 1, 0);
+    // ✅ Monthly 60 hours limit
+    const startMonth = new Date(date);
+    startMonth.setDate(1);
 
-    const monthlyRecords = await Overtime.findAll({
+    const endMonth = new Date(date);
+    endMonth.setMonth(endMonth.getMonth() + 1);
+    endMonth.setDate(0);
+
+    const total = await Overtime.sum("hours", {
       where: {
         workerId,
         date: {
-          [Op.between]: [startOfMonth, endOfMonth],
+          [Op.between]: [startMonth, endMonth],
         },
       },
     });
 
-    const totalHours = monthlyRecords.reduce((sum, item) => sum + item.hours, 0);
-
-    if (totalHours + hours > 60) {
-      return res.status(400).json({
-        msg: "Monthly overtime limit (60 hours) exceeded",
-      });
+    if ((total || 0) + Number(hours) > 60) {
+      return res.status(400).json({ msg: "Monthly overtime limit exceeded (60 hours)" });
     }
 
+    // ✅ Save
     const newEntry = await Overtime.create({
       workerId,
       date,
@@ -77,8 +85,10 @@ router.post("/", async (req, res) => {
     });
 
     res.status(201).json(newEntry);
+
   } catch (err) {
-    res.status(500).json({ msg: err.message });
+    console.log(err);
+    res.status(500).json({ msg: "Server error" });
   }
 });
 
