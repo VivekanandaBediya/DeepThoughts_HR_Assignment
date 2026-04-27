@@ -33,6 +33,7 @@ export default function Navbar() {
 
     const [show, setShow] = useState(false);
     const [lastScrollY, setLastScrollY] = useState(0);
+
     useEffect(() => {
         const controlNavbar = () => {
             if (typeof window !== "undefined") {
@@ -44,6 +45,7 @@ export default function Navbar() {
                 setLastScrollY(window.scrollY);
             }
         };
+
         if (typeof window !== "undefined") {
             window.addEventListener("scroll", controlNavbar);
             return () => {
@@ -53,9 +55,10 @@ export default function Navbar() {
     }, [lastScrollY]);
 
     return (
-        <div
-            className='visible  bg-white dark:bg-black z-50'>
+        <div className='visible bg-white dark:bg-black z-50'>
             <div className="w-full flex items-center justify-between px-3 md:px-24 py-3">
+
+                {/* Logo */}
                 <div>
                     <Link to="/">
                         <img
@@ -66,8 +69,10 @@ export default function Navbar() {
                         />
                     </Link>
                 </div>
+
+                {/* Desktop Menu */}
                 <div>
-                    <ul className="lg:flex items-center hidden ">
+                    <ul className="lg:flex items-center hidden">
                         {navLinks.map((navItem) => (
                             <li className="mx-4" key={navItem.title}>
                                 <NavLink
@@ -79,36 +84,47 @@ export default function Navbar() {
                                 </NavLink>
                             </li>
                         ))}
+
                         <DarkModeSwitcher />
-                        <Link
-                            className="mx-4"
-                            to={'/login'}
-                        >
+
+                        <Link className="mx-4" to={'/login'}>
                             <ButtonThree>
                                 <span>Login</span>
                             </ButtonThree>
                         </Link>
+
+                        {/* 🔥 NEW OVERTIME BUTTON */}
+                        <Link className="mx-4" to={'/overtime'}>
+                            <ButtonThree>
+                                <span>Overtime Entry</span>
+                            </ButtonThree>
+                        </Link>
                     </ul>
-                    <div className="block lg:hidden ">
-                        <button onClick={toggleDrawer} className="btn btn-ghost text-black dark:text-white dark:hover:text-primary hover:text-primary ">
-                            <RiMenu3Fill></RiMenu3Fill>
+
+                    {/* Mobile Menu */}
+                    <div className="block lg:hidden">
+                        <button onClick={toggleDrawer} className="btn btn-ghost text-black dark:text-white dark:hover:text-primary hover:text-primary">
+                            <RiMenu3Fill />
                         </button>
+
                         <Drawer
                             open={isOpen}
                             onClose={toggleDrawer}
                             direction="right"
-                            className="bla bla bla flex flex-col justify-between pb-4 dark:bg-boxdark"
+                            className="flex flex-col justify-between pb-4 dark:bg-boxdark"
                         >
                             <ul className="dark:bg-boxdark">
-                                <li className="mt-6 mb-10 ml-4 ">
+
+                                <li className="mt-6 mb-10 ml-4">
                                     <GiCrossMark
                                         className="cursor-pointer hover:text-primary text-boxdark duration-300 dark:text-white dark:hover:text-primary"
                                         onClick={() => setIsOpen(!isOpen)}
-                                    ></GiCrossMark>
+                                    />
                                 </li>
+
                                 {navLinks.map((navItem) => (
                                     <li
-                                        className="m-4 "
+                                        className="m-4"
                                         key={navItem.title}
                                         onClick={() => setIsOpen(!isOpen)}
                                     >
@@ -122,19 +138,27 @@ export default function Navbar() {
                                         </NavLink>
                                     </li>
                                 ))}
-                                <div className=' my-4 mr-3 m-4' >
+
+                                <div className='my-4 mr-3 m-4'>
                                     <DarkModeSwitcher />
                                 </div>
-                                <Link
-                                    className="flex items-center my-4 mr-6 m-6"
-                                    to={'/login'}
-                                >
-                                    <ButtonThree
-                                        className="primary-button w-full text-white">
+
+                                {/* Login */}
+                                <Link className="flex items-center my-4 mr-6 m-6" to={'/login'}>
+                                    <ButtonThree className="primary-button w-full text-white">
                                         <span>Login</span>
                                     </ButtonThree>
                                 </Link>
+
+                                {/* OVERTIME BUTTON (MOBILE) */}
+                                <Link className="flex items-center my-4 mr-6 m-6" to={'/overtime'}>
+                                    <ButtonThree className="primary-button w-full text-white">
+                                        <span>Overtime Entry</span>
+                                    </ButtonThree>
+                                </Link>
+
                             </ul>
+
                             <div className="text-center dark:bg-boxdark">
                                 <p className="text-accent dark:text-white">
                                     &copy; Copyright 2023, PT. Humpus Karbometil Selulosa. All Rights Reserved
@@ -144,6 +168,6 @@ export default function Navbar() {
                     </div>
                 </div>
             </div>
-        </div >
+        </div>
     );
 }
