@@ -3,13 +3,13 @@ const router = express.Router();
 
 import Employee from "../models/employee.js";
 
-// 🔥 GET all employees
+// GET all employees
 router.get("/employees", async (req, res) => {
   try {
     const employees = await Employee.findAll();
     res.json(employees);
   } catch (err) {
-    console.log("ERROR 👉", err);   // 🔥 add this
+    // console.log("ERROR : ", err); 
     res.status(500).json({ msg: "Server error" });
   }
 });

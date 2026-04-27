@@ -19,7 +19,7 @@ const Overtime = db.define("overtime", {
     allowNull: false,
   },
 }, {
-  freezeTableName: true   //IMPORTANT FIX
+  freezeTableName: true   //IMPORTANT FIXING FOR DATABASE NAME AND ACTUAL NAME CONFLICTING PREVENT
 });
 
 export default Overtime;

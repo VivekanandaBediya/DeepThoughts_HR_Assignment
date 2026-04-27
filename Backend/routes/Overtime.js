@@ -5,22 +5,22 @@ import Overtime from "../models/Overtime.js";
 import Employee from "../models/Employee.js"; // check name
 import { Op } from "sequelize";
 
-// 🔥 POST API
+// POST API
 router.post("/", async (req, res) => {
   try {
     const { workerId, date, hours, reason } = req.body;
 
-    // ✅ Required
+    // Required
     if (!workerId || !date || !hours || !reason) {
       return res.status(400).json({ msg: "All fields are required" });
     }
 
-    // ✅ Hours validation
+    // Hours validation
     if (hours < 1 || hours > 6) {
       return res.status(400).json({ msg: "Hours must be between 1 and 6" });
     }
 
-    // ✅ Date validation
+    // Date validation
     const today = new Date();
     const inputDate = new Date(date);
 
@@ -35,18 +35,18 @@ router.post("/", async (req, res) => {
       return res.status(400).json({ msg: "Date older than 7 days not allowed" });
     }
 
-    // ✅ Reason
+    // Reason
     if (reason.length < 10) {
       return res.status(400).json({ msg: "Reason must be at least 10 characters" });
     }
 
-    // ✅ Worker exists check
+    // Worker exists check
     const worker = await Employee.findByPk(workerId);
     if (!worker) {
       return res.status(400).json({ msg: "Worker not found" });
     }
 
-    // ✅ Duplicate check
+    // Duplicate check
     const existing = await Overtime.findOne({
       where: { workerId, date },
     });
@@ -55,7 +55,7 @@ router.post("/", async (req, res) => {
       return res.status(400).json({ msg: "Overtime already exists for this date" });
     }
 
-    // ✅ Monthly 60 hours limit
+    // Monthly 60 hours limit
     const startMonth = new Date(date);
     startMonth.setDate(1);
 
@@ -76,7 +76,7 @@ router.post("/", async (req, res) => {
       return res.status(400).json({ msg: "Monthly overtime limit exceeded (60 hours)" });
     }
 
-    // ✅ Save
+    // Save
     const newEntry = await Overtime.create({
       workerId,
       date,
