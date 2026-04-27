@@ -10,6 +10,8 @@ import FileUpload from 'express-fileupload';
 import UserRoute from './routes/UserRoute.js';
 import AuthRoute from './routes/AuthRoute.js';
 
+import overtime from "./routes/overtime.js";  //my code
+
 const app = express();
 
 const sessionStore = SequelizeStore(session.Store);
@@ -47,6 +49,9 @@ app.use(express.static("public"));
 
 app.use(UserRoute);
 app.use(AuthRoute);
+
+// my code 
+app.use("/api/overtime", overtimeRoute);
 
 // store.sync();
 

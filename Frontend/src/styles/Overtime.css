@@ -1,0 +1,61 @@
+.overtime-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.overtime-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.overtime-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.overtime-form input,
+.overtime-form textarea,
+.overtime-form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.overtime-form input:focus,
+.overtime-form textarea:focus,
+.overtime-form select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.overtime-form textarea {
+  resize: none;
+  height: 80px;
+}
+
+.overtime-form button {
+  padding: 10px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.overtime-form button:hover {
+  background-color: #0056b3;
+}
+
+.heading{
+    color: #4F61E3;
+    font-size: x-large;
+    font-weight: bold;
+}
